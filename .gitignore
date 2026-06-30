@@ -1,0 +1,7 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+
+# image-slot.js editor state (generated at runtime, not part of the site)
+.image-slots.state.json
+.thumbnail

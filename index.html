@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="image-slot.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Mulish', system-ui, sans-serif; background: #ffffff; color: #1b2a4a; }
+  image-slot { display:block; }
+  @keyframes admFadeUp { from { opacity:0; transform: translateY(18px); } to { opacity:1; transform: none; } }
+  .adm-desktop-nav { display: flex; }
+  .adm-mobile-toggle { display: none; }
+  @media (max-width: 1024px) {
+    .adm-desktop-nav { display: none !important; }
+    .adm-mobile-toggle { display: inline-flex !important; }
+    .adm-topbar-extra { display: none !important; }
+  }
+  @media (max-width: 600px) {
+    .adm-topbar { justify-content: center !important; }
+  }
+</style>
+</helmet>
+
+<div style="font-family:'Mulish',sans-serif;color:#1b2a4a;overflow-x:hidden;">
+
+  <!-- TOP BAR -->
+  <div style="background:#0b1f3a;color:#cdd8ea;font-size:13px;">
+    <div class="adm-topbar" style="max-width:1240px;margin:0 auto;padding:11px 32px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:26px;flex-wrap:wrap;">
+        <a href="mailto:office@admira-romania.ro" style="display:flex;align-items:center;gap:8px;color:#cdd8ea;text-decoration:none;"><i class="fa-regular fa-envelope" style="color:#5b9bff;"></i>office@admira-romania.ro</a>
+        <a href="tel:+40249430016" style="display:flex;align-items:center;gap:8px;color:#cdd8ea;text-decoration:none;"><i class="fa-solid fa-phone" style="color:#5b9bff;"></i>+40 249 430 016</a>
+        <span class="adm-topbar-extra" style="display:flex;align-items:center;gap:8px;"><i class="fa-regular fa-clock" style="color:#5b9bff;"></i>Program de lucru: L – V: 8.00 – 16.00</span>
+      </div>
+      <span class="adm-topbar-extra" style="display:flex;align-items:center;gap:8px;"><i class="fa-solid fa-location-dot" style="color:#5b9bff;"></i>Str. Grigore Alexandrescu, nr. 1G, 230049 – Slatina, Olt, Romania</span>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header style="position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #e8edf5;box-shadow:0 2px 16px rgba(15,40,90,0.04);">
+    <div style="max-width:1240px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px;">
+      <a onClick="{{ goAcasa }}" style="display:flex;align-items:center;gap:11px;cursor:pointer;text-decoration:none;">
+        <span style="font-size:30px;color:#1f6fe5;"><i class="fa-solid fa-tree"></i></span>
+        <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:25px;letter-spacing:1px;color:#11315f;">ADMIRA</span>
+      </a>
+
+      <nav class="adm-desktop-nav" style="align-items:center;gap:30px;">
+        <a onClick="{{ goAcasa }}" style="cursor:pointer;font-weight:600;font-size:15px;text-decoration:none;color:{{ cAcasa }};padding:6px 0;border-bottom:2px solid {{ bAcasa }};">Acasă</a>
+        <a onClick="{{ goDespre }}" style="cursor:pointer;font-weight:600;font-size:15px;text-decoration:none;color:{{ cDespre }};padding:6px 0;border-bottom:2px solid {{ bDespre }};">Despre noi</a>
+        <a onClick="{{ goSaci }}" style="cursor:pointer;font-weight:600;font-size:15px;text-decoration:none;color:{{ cSaci }};padding:6px 0;border-bottom:2px solid {{ bSaci }};">Saci filtranți</a>
+        <a onClick="{{ goCosuri }}" style="cursor:pointer;font-weight:600;font-size:15px;text-decoration:none;color:{{ cCosuri }};padding:6px 0;border-bottom:2px solid {{ bCosuri }};">Coșuri filtrante</a>
+        <a onClick="{{ goCartuse }}" style="cursor:pointer;font-weight:600;font-size:15px;text-decoration:none;color:{{ cCartuse }};padding:6px 0;border-bottom:2px solid {{ bCartuse }};">Cartușe filtrante</a>
+        <a onClick="{{ goContact }}" style="cursor:pointer;font-weight:600;font-size:15px;text-decoration:none;color:{{ cContact }};padding:6px 0;border-bottom:2px solid {{ bContact }};">Contact</a>
+      </nav>
+
+      <div style="display:flex;align-items:center;gap:14px;">
+        <a onClick="{{ goContact }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:9px;background:#1f6fe5;color:#fff;padding:12px 22px;border-radius:9px;font-weight:700;font-size:14px;text-decoration:none;transition:background .2s;box-shadow:0 6px 16px rgba(31,111,229,0.28);" style-hover="background:#1857c0;">
+          <i class="fa-solid fa-paper-plane"></i>Solicită ofertă
+        </a>
+        <button class="adm-mobile-toggle" onClick="{{ toggleMobile }}" style="align-items:center;justify-content:center;width:44px;height:44px;border-radius:9px;border:1px solid #e0e7f1;background:#fff;color:#11315f;font-size:19px;cursor:pointer;">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- MOBILE MENU -->
+    <sc-if value="{{ mobileOpen }}">
+      <div style="border-top:1px solid #e8edf5;background:#fff;padding:10px 24px 18px;display:flex;flex-direction:column;gap:2px;">
+        <a onClick="{{ goAcasa }}" style="cursor:pointer;padding:13px 8px;font-weight:600;color:{{ cAcasa }};text-decoration:none;border-bottom:1px solid #f0f3f8;">Acasă</a>
+        <a onClick="{{ goDespre }}" style="cursor:pointer;padding:13px 8px;font-weight:600;color:{{ cDespre }};text-decoration:none;border-bottom:1px solid #f0f3f8;">Despre noi</a>
+        <a onClick="{{ goSaci }}" style="cursor:pointer;padding:13px 8px;font-weight:600;color:{{ cSaci }};text-decoration:none;border-bottom:1px solid #f0f3f8;">Saci filtranți</a>
+        <a onClick="{{ goCosuri }}" style="cursor:pointer;padding:13px 8px;font-weight:600;color:{{ cCosuri }};text-decoration:none;border-bottom:1px solid #f0f3f8;">Coșuri filtrante</a>
+        <a onClick="{{ goCartuse }}" style="cursor:pointer;padding:13px 8px;font-weight:600;color:{{ cCartuse }};text-decoration:none;border-bottom:1px solid #f0f3f8;">Cartușe filtrante</a>
+        <a onClick="{{ goContact }}" style="cursor:pointer;padding:13px 8px;font-weight:600;color:{{ cContact }};text-decoration:none;">Contact</a>
+        <a onClick="{{ goContact }}" style="cursor:pointer;margin-top:12px;text-align:center;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#1f6fe5;color:#fff;padding:13px;border-radius:9px;font-weight:700;text-decoration:none;"><i class="fa-solid fa-paper-plane"></i>Solicită ofertă</a>
+      </div>
+    </sc-if>
+  </header>
+
+  <!-- ===================== PAGINA ACASĂ ===================== -->
+  <sc-if value="{{ isAcasa }}">
+  <main>
+    <!-- HERO -->
+    <section style="background:linear-gradient(120deg,#f4f8fd 0%,#e9f1fb 100%);position:relative;overflow:hidden;">
+      <div style="max-width:1240px;margin:0 auto;padding:clamp(40px,5vw,72px) 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:40px;align-items:center;">
+        <div style="animation:admFadeUp .6s ease both;">
+          <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(38px,5vw,62px);line-height:1.04;color:#11315f;margin:0 0 22px;letter-spacing:-1px;">Producem și comercializăm saci filtranți</h1>
+          <p style="font-size:clamp(16px,1.4vw,19px);line-height:1.6;color:#5d6b82;margin:0 0 32px;max-width:480px;">pentru instalațiile de depoluare a aerului și fluidelor în industrie, pentru orice tip de instalație.</p>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;">
+            <a onClick="{{ goDespre }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:10px;background:#11315f;color:#fff;padding:15px 28px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;transition:.2s;" style-hover="background:#0b2245;">Despre noi <i class="fa-solid fa-chevron-right" style="font-size:12px;"></i></a>
+            <a onClick="{{ goContact }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:10px;background:#fff;color:#11315f;padding:15px 28px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid #d7e0ee;transition:.2s;" style-hover="border-color:#1f6fe5;color:#1f6fe5;"><i class="fa-solid fa-phone" style="color:#1f6fe5;"></i>Contactează-ne</a>
+          </div>
+        </div>
+        <image-slot id="hero-acasa" src="assets/composition-hero.png" style="width:100%;height:clamp(320px,34vw,440px);" shape="rounded" radius="18" placeholder="saci filtranți, cartușe și coșuri metalice — fundal industrial"></image-slot>
+      </div>
+    </section>
+
+    <!-- VALORI -->
+    <section style="max-width:1240px;margin:0 auto;padding:clamp(48px,6vw,84px) 32px;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px;">
+        <div style="background:#fff;border:1px solid #e8edf5;border-radius:16px;padding:34px 30px;box-shadow:0 8px 28px rgba(15,40,90,0.05);transition:.25s;" style-hover="transform:translateY(-6px);box-shadow:0 16px 40px rgba(15,40,90,0.1);">
+          <div style="width:58px;height:58px;border-radius:15px;background:#e9f1fd;display:flex;align-items:center;justify-content:center;color:#1f6fe5;font-size:24px;margin-bottom:20px;"><i class="fa-solid fa-award"></i></div>
+          <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:21px;color:#11315f;margin:0 0 12px;">Experiență</h3>
+          <p style="font-size:15px;line-height:1.65;color:#5d6b82;margin:0;">Înființată în anul 1994 în Slatina, județul Olt. ADMIRA S.R.L. este o societate comercială cu capital integral românesc.</p>
+        </div>
+        <div style="background:#fff;border:1px solid #e8edf5;border-radius:16px;padding:34px 30px;box-shadow:0 8px 28px rgba(15,40,90,0.05);transition:.25s;" style-hover="transform:translateY(-6px);box-shadow:0 16px 40px rgba(15,40,90,0.1);">
+          <div style="width:58px;height:58px;border-radius:15px;background:#e9f1fd;display:flex;align-items:center;justify-content:center;color:#1f6fe5;font-size:24px;margin-bottom:20px;"><i class="fa-solid fa-handshake"></i></div>
+          <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:21px;color:#11315f;margin:0 0 12px;">Devotament</h3>
+          <p style="font-size:15px;line-height:1.65;color:#5d6b82;margin:0;">Colaborarea cu mulți dintre clienții companiei noastre este de lungă durată datorită promptitudinii și calității serviciilor oferite.</p>
+        </div>
+        <div style="background:#fff;border:1px solid #e8edf5;border-radius:16px;padding:34px 30px;box-shadow:0 8px 28px rgba(15,40,90,0.05);transition:.25s;" style-hover="transform:translateY(-6px);box-shadow:0 16px 40px rgba(15,40,90,0.1);">
+          <div style="width:58px;height:58px;border-radius:15px;background:#e9f1fd;display:flex;align-items:center;justify-content:center;color:#1f6fe5;font-size:24px;margin-bottom:20px;"><i class="fa-solid fa-eye"></i></div>
+          <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:21px;color:#11315f;margin:0 0 12px;">Viziune</h3>
+          <p style="font-size:15px;line-height:1.65;color:#5d6b82;margin:0;">Experiență îndelungată în filtrarea aerului și fluidelor în industrie și capacitatea de a livra o gamă completă de elemente de filtrare pentru instalațiile industriale de depoluare.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICII -->
+    <section style="background:#f4f8fd;">
+      <div style="max-width:1240px;margin:0 auto;padding:clamp(56px,7vw,96px) 32px;">
+        <div style="text-align:center;margin-bottom:48px;">
+          <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px;"><span style="width:26px;height:2px;background:#1f6fe5;"></span><span style="color:#1f6fe5;font-weight:700;font-size:13px;letter-spacing:2px;">CE OFERIM?</span><span style="width:26px;height:2px;background:#1f6fe5;"></span></div>
+          <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(28px,3.4vw,40px);color:#11315f;margin:0;">Servicii ADMIRA S.R.L.</h2>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:28px;">
+          <div style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 28px rgba(15,40,90,0.06);transition:.25s;" style-hover="transform:translateY(-6px);box-shadow:0 18px 42px rgba(15,40,90,0.12);">
+            <image-slot id="srv-saci" src="assets/saci-3.png" style="width:100%;height:200px;" shape="rect" placeholder="saci filtranți textili"></image-slot>
+            <div style="padding:26px 26px 30px;">
+              <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:21px;color:#11315f;margin:0 0 12px;">Saci filtranți</h3>
+              <p style="font-size:15px;line-height:1.6;color:#5d6b82;margin:0 0 18px;">Saci filtranți din materiale de înaltă calitate pentru performanță și durabilitate în instalațiile de depoluare industrială.</p>
+              <a onClick="{{ goSaci }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:8px;color:#1f6fe5;font-weight:700;font-size:15px;text-decoration:none;">Mai multe <i class="fa-solid fa-arrow-right" style="font-size:13px;"></i></a>
+            </div>
+          </div>
+          <div style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 28px rgba(15,40,90,0.06);transition:.25s;" style-hover="transform:translateY(-6px);box-shadow:0 18px 42px rgba(15,40,90,0.12);">
+            <image-slot id="srv-cosuri" src="assets/cosuri-grup.png" style="width:100%;height:200px;" shape="rect" placeholder="coșuri / schelete metalice"></image-slot>
+            <div style="padding:26px 26px 30px;">
+              <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:21px;color:#11315f;margin:0 0 12px;">Coșuri pentru saci filtranți</h3>
+              <p style="font-size:15px;line-height:1.6;color:#5d6b82;margin:0 0 18px;">Coșuri de susținere robuste, fabricate precis pentru o fixare sigură și o durată lungă de viață a sacilor filtranți.</p>
+              <a onClick="{{ goCosuri }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:8px;color:#1f6fe5;font-weight:700;font-size:15px;text-decoration:none;">Mai multe <i class="fa-solid fa-arrow-right" style="font-size:13px;"></i></a>
+            </div>
+          </div>
+          <div style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 28px rgba(15,40,90,0.06);transition:.25s;" style-hover="transform:translateY(-6px);box-shadow:0 18px 42px rgba(15,40,90,0.12);">
+            <image-slot id="srv-cartuse" src="assets/cartuse-3.png" style="width:100%;height:200px;" shape="rect" placeholder="cartușe filtrante industriale"></image-slot>
+            <div style="padding:26px 26px 30px;">
+              <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:21px;color:#11315f;margin:0 0 12px;">Cartușe filtrante</h3>
+              <p style="font-size:15px;line-height:1.6;color:#5d6b82;margin:0 0 18px;">Cartușe filtrante eficiente pentru diverse aplicații industriale, cu grad ridicat de filtrare și rezistență.</p>
+              <a onClick="{{ goCartuse }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:8px;color:#1f6fe5;font-weight:700;font-size:15px;text-decoration:none;">Mai multe <i class="fa-solid fa-arrow-right" style="font-size:13px;"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESPRE -->
+    <section style="max-width:1240px;margin:0 auto;padding:clamp(56px,7vw,96px) 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:48px;align-items:center;">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;"><span style="width:26px;height:2px;background:#1f6fe5;"></span><span style="color:#1f6fe5;font-weight:700;font-size:13px;letter-spacing:2px;">DESPRE ADMIRA S.R.L.</span></div>
+        <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(28px,3.4vw,40px);line-height:1.12;color:#11315f;margin:0 0 24px;">Partenerul tău de încredere în filtrarea industrială</h2>
+        <p style="font-size:16px;line-height:1.7;color:#5d6b82;margin:0 0 18px;">ADMIRA S.R.L. este reprezentant în România al firmei germane NEOTECHNIK GmbH – Bielefeld.</p>
+        <p style="font-size:16px;line-height:1.7;color:#5d6b82;margin:0;">Colaborăm cu furnizori de renume din Germania, Italia și Anglia, iar împreună putem livra o gamă completă de elemente de filtrare pentru instalațiile industriale de depoluare.</p>
+      </div>
+      <image-slot id="home-despre" src="assets/instalatie-depoluare.png" style="width:100%;height:clamp(280px,28vw,360px);" shape="rounded" radius="18" placeholder="instalație industrială de depoluare"></image-slot>
+    </section>
+
+    <!-- CTA -->
+    <section style="max-width:1240px;margin:0 auto;padding:0 32px clamp(56px,7vw,96px);">
+      <div style="background:linear-gradient(120deg,#0d2752 0%,#143a73 100%);border-radius:20px;padding:clamp(32px,4vw,48px) clamp(28px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;box-shadow:0 20px 50px rgba(13,39,82,0.3);">
+        <div style="display:flex;align-items:center;gap:24px;flex:1;min-width:280px;">
+          <div style="width:74px;height:74px;border-radius:50%;border:2px solid rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px;flex-shrink:0;"><i class="fa-solid fa-phone-volume"></i></div>
+          <div>
+            <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:clamp(22px,2.4vw,28px);color:#fff;margin:0 0 6px;">Ai nevoie de o ofertă personalizată?</h3>
+            <p style="font-size:15px;color:#aebfd9;margin:0;">Contactează echipa noastră pentru soluții rapide și eficiente.</p>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:28px;flex-wrap:wrap;">
+          <a href="tel:+40733982111" style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(26px,3vw,34px);color:#fff;text-decoration:none;white-space:nowrap;">+40 733 982 111</a>
+          <a onClick="{{ goContact }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:10px;background:#1f6fe5;color:#fff;padding:15px 28px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;transition:.2s;white-space:nowrap;" style-hover="background:#3a82f0;"><i class="fa-solid fa-paper-plane"></i>Solicită ofertă</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <!-- ===================== PAGINA DESPRE NOI ===================== -->
+  <sc-if value="{{ isDespre }}">
+  <main>
+    <!-- HERO -->
+    <section style="position:relative;background:#0d2752;overflow:hidden;">
+      <image-slot id="despre-hero-bg" src="assets/plant-panoramic.png" style="position:absolute;inset:0;width:100%;height:100%;" shape="rect" placeholder="fundal: instalație industrială de depoluare"></image-slot>
+      <div style="position:absolute;inset:0;background:linear-gradient(100deg,rgba(13,39,82,0.92) 0%,rgba(13,39,82,0.78) 45%,rgba(13,39,82,0.45) 100%);"></div>
+      <div style="position:relative;max-width:1240px;margin:0 auto;padding:clamp(60px,8vw,110px) 32px;">
+        <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(40px,5.5vw,64px);color:#fff;margin:0 0 16px;letter-spacing:-1px;">Despre noi</h1>
+        <p style="font-size:clamp(17px,1.7vw,22px);line-height:1.5;color:#cfdcf0;margin:0;max-width:480px;">Peste trei decenii de experiență în soluții de filtrare industrială</p>
+      </div>
+    </section>
+
+    <!-- INTRO -->
+    <section style="max-width:1240px;margin:0 auto;padding:clamp(56px,7vw,90px) 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:52px;align-items:center;">
+      <div>
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:14px;color:#1f6fe5;font-weight:700;font-size:13px;letter-spacing:1.5px;"><i class="fa-solid fa-gem" style="font-size:12px;"></i>O MICĂ INTRODUCERE</div>
+        <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(28px,3.4vw,40px);color:#11315f;margin:0 0 22px;">Câteva cuvinte despre noi</h2>
+        <p style="font-size:16px;line-height:1.75;color:#5d6b82;margin:0 0 18px;">Înființată în anul <strong style="color:#11315f;">1994</strong> în Slatina, județul Olt, ADMIRA S.R.L. este înregistrată la Registrul Comerțului sub numărul J28/1088/1994 și are Codul de Înregistrare Fiscală <strong style="color:#11315f;">RO 6443694</strong>.</p>
+        <p style="font-size:16px;line-height:1.75;color:#5d6b82;margin:0;">Este societate comercială cu <strong style="color:#11315f;">capital integral românesc</strong>.</p>
+      </div>
+      <image-slot id="despre-cladire" src="assets/sediu.png" style="width:100%;height:clamp(300px,30vw,400px);" shape="rounded" radius="18" placeholder="sediul ADMIRA S.R.L."></image-slot>
+    </section>
+
+    <!-- STATISTICI -->
+    <section style="max-width:1240px;margin:0 auto;padding:0 32px clamp(40px,5vw,70px);">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;">
+        <div style="background:#fff;border:1px solid #e8edf5;border-radius:16px;padding:30px 26px;box-shadow:0 8px 26px rgba(15,40,90,0.05);">
+          <div style="width:54px;height:54px;border-radius:14px;background:#e9f1fd;display:flex;align-items:center;justify-content:center;color:#1f6fe5;font-size:22px;margin-bottom:18px;"><i class="fa-regular fa-calendar"></i></div>
+          <div style="font-size:13px;color:#8696b0;font-weight:600;">Din</div>
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:34px;color:#11315f;line-height:1;margin:2px 0 10px;">1994</div>
+          <p style="font-size:14px;line-height:1.55;color:#5d6b82;margin:0;">Experiență și tradiție în filtrarea industrială.</p>
+        </div>
+        <div style="background:#fff;border:1px solid #e8edf5;border-radius:16px;padding:30px 26px;box-shadow:0 8px 26px rgba(15,40,90,0.05);">
+          <div style="width:54px;height:54px;border-radius:14px;background:#e9f1fd;display:flex;align-items:center;justify-content:center;color:#1f6fe5;font-size:22px;margin-bottom:18px;"><i class="fa-solid fa-users"></i></div>
+          <div style="font-size:13px;color:#8696b0;font-weight:600;">Capital</div>
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:34px;color:#11315f;line-height:1;margin:2px 0 10px;">100%</div>
+          <p style="font-size:14px;line-height:1.55;color:#5d6b82;margin:0;">românesc</p>
+        </div>
+        <div style="background:#fff;border:1px solid #e8edf5;border-radius:16px;padding:30px 26px;box-shadow:0 8px 26px rgba(15,40,90,0.05);">
+          <div style="width:54px;height:54px;border-radius:14px;background:#e9f1fd;display:flex;align-items:center;justify-content:center;color:#1f6fe5;font-size:22px;margin-bottom:18px;"><i class="fa-solid fa-shield-halved"></i></div>
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:22px;color:#11315f;line-height:1.1;margin:2px 0 10px;">Soluții complete</div>
+          <p style="font-size:14px;line-height:1.55;color:#5d6b82;margin:0;">de filtrare pentru industrii diverse și exigente.</p>
+        </div>
+        <div style="background:#fff;border:1px solid #e8edf5;border-radius:16px;padding:30px 26px;box-shadow:0 8px 26px rgba(15,40,90,0.05);">
+          <div style="width:54px;height:54px;border-radius:14px;background:#e9f1fd;display:flex;align-items:center;justify-content:center;color:#1f6fe5;font-size:22px;margin-bottom:18px;"><i class="fa-solid fa-globe"></i></div>
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:22px;color:#11315f;line-height:1.1;margin:2px 0 10px;">Parteneriate europene</div>
+          <p style="font-size:14px;line-height:1.55;color:#5d6b82;margin:0;">Materiale și echipamente de calitate garantată.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARTENERIATE -->
+    <section style="max-width:1240px;margin:0 auto;padding:clamp(40px,5vw,70px) 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px;">
+      <div>
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:14px;color:#1f6fe5;font-weight:700;font-size:13px;letter-spacing:1.5px;"><i class="fa-solid fa-gem" style="font-size:12px;"></i>EXPERIENȚĂ ȘI PARTENERIATE</div>
+        <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(26px,3vw,36px);line-height:1.15;color:#11315f;margin:0;">Peste 25 de ani de colaborare și soluții complete</h2>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:24px;">
+        <div style="display:flex;gap:16px;">
+          <span style="color:#1f6fe5;font-size:20px;margin-top:2px;"><i class="fa-solid fa-circle-check"></i></span>
+          <p style="font-size:16px;line-height:1.7;color:#5d6b82;margin:0;">Începând din <strong style="color:#11315f;">1996</strong>, ADMIRA S.R.L., în calitate de reprezentant în România al firmei germane <strong style="color:#11315f;">NEOTECHNIK GmbH – Bielefeld</strong>, a vizitat numeroși agenți poluanți industriali împreună cu specialiști germani, oferind soluții complete de sisteme de desprăfuire.</p>
+        </div>
+        <div style="display:flex;gap:16px;">
+          <span style="color:#1f6fe5;font-size:20px;margin-top:2px;"><i class="fa-solid fa-circle-check"></i></span>
+          <p style="font-size:16px;line-height:1.7;color:#5d6b82;margin:0;">Începând cu anul <strong style="color:#11315f;">2004</strong>, ADMIRA S.R.L. produce și comercializează saci filtranți pentru instalații industriale de depoluare a aerului și a fluidelor, realizați din materiale filtrante importate din UE, folosind echipamente de cusut și termo-sudare de înaltă performanță și personal calificat și cu experiență.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICII PREVIEW -->
+    <section style="background:#f4f8fd;">
+      <div style="max-width:1240px;margin:0 auto;padding:clamp(56px,7vw,90px) 32px;">
+        <div style="text-align:center;margin-bottom:46px;">
+          <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px;"><span style="width:26px;height:2px;background:#1f6fe5;"></span><span style="color:#1f6fe5;font-weight:700;font-size:13px;letter-spacing:2px;">CE OFERIM?</span><span style="width:26px;height:2px;background:#1f6fe5;"></span></div>
+          <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(28px,3.4vw,40px);color:#11315f;margin:0;">Soluții de filtrare pentru fiecare nevoie</h2>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:28px;">
+          <div style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 28px rgba(15,40,90,0.06);transition:.25s;" style-hover="transform:translateY(-6px);box-shadow:0 18px 42px rgba(15,40,90,0.12);">
+            <image-slot id="dsrv-saci" src="assets/saci-3.png" style="width:100%;height:190px;" shape="rect" placeholder="saci filtranți textili"></image-slot>
+            <div style="padding:24px 24px 28px;">
+              <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:20px;color:#11315f;margin:0 0 10px;">Saci filtranți</h3>
+              <p style="font-size:14px;line-height:1.6;color:#5d6b82;margin:0 0 16px;">Saci filtranți din materiale de calitate superioară, realizați pentru performanță și durabilitate în instalațiile de depoluare industrială.</p>
+              <a onClick="{{ goSaci }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:8px;color:#1f6fe5;font-weight:700;font-size:15px;text-decoration:none;">Mai multe <i class="fa-solid fa-arrow-right" style="font-size:13px;"></i></a>
+            </div>
+          </div>
+          <div style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 28px rgba(15,40,90,0.06);transition:.25s;" style-hover="transform:translateY(-6px);box-shadow:0 18px 42px rgba(15,40,90,0.12);">
+            <image-slot id="dsrv-cosuri" src="assets/cosuri-grup.png" style="width:100%;height:190px;" shape="rect" placeholder="coșuri / schelete metalice"></image-slot>
+            <div style="padding:24px 24px 28px;">
+              <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:20px;color:#11315f;margin:0 0 10px;">Coșuri pentru saci filtranți</h3>
+              <p style="font-size:14px;line-height:1.6;color:#5d6b82;margin:0 0 16px;">Coșuri din oțel rezistent, fabricate precis pentru o fixare sigură și o durată lungă de viață a sacilor filtranți.</p>
+              <a onClick="{{ goCosuri }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:8px;color:#1f6fe5;font-weight:700;font-size:15px;text-decoration:none;">Mai multe <i class="fa-solid fa-arrow-right" style="font-size:13px;"></i></a>
+            </div>
+          </div>
+          <div style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 8px 28px rgba(15,40,90,0.06);transition:.25s;" style-hover="transform:translateY(-6px);box-shadow:0 18px 42px rgba(15,40,90,0.12);">
+            <image-slot id="dsrv-cartuse" src="assets/cartuse-3.png" style="width:100%;height:190px;" shape="rect" placeholder="cartușe filtrante industriale"></image-slot>
+            <div style="padding:24px 24px 28px;">
+              <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:20px;color:#11315f;margin:0 0 10px;">Cartușe filtrante</h3>
+              <p style="font-size:14px;line-height:1.6;color:#5d6b82;margin:0 0 16px;">Cartușe filtrante eficiente pentru diverse aplicații industriale, cu grad ridicat de filtrare și rezistență.</p>
+              <a onClick="{{ goCartuse }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:8px;color:#1f6fe5;font-weight:700;font-size:15px;text-decoration:none;">Mai multe <i class="fa-solid fa-arrow-right" style="font-size:13px;"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATERIALE PREMIUM -->
+    <section style="max-width:1240px;margin:0 auto;padding:clamp(56px,7vw,90px) 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:48px;align-items:center;">
+      <div>
+        <div style="display:flex;align-items:center;gap:9px;margin-bottom:14px;color:#1f6fe5;font-weight:700;font-size:13px;letter-spacing:1.5px;"><i class="fa-solid fa-gem" style="font-size:12px;"></i>CALITATE ȘI ÎNCREDERE</div>
+        <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(26px,3vw,36px);line-height:1.12;color:#11315f;margin:0 0 20px;">Materiale premium. Soluții complete.</h2>
+        <p style="font-size:16px;line-height:1.75;color:#5d6b82;margin:0;">Folosim materiale filtrante și accesorii importate din Germania, Italia și Anglia, asigurând calitate garantată, performanță ridicată și soluții complete de filtrare pentru instalațiile industriale de depoluare.</p>
+      </div>
+      <image-slot id="despre-materiale" src="assets/material-rola.png" style="width:100%;height:clamp(260px,26vw,340px);" shape="rounded" radius="18" placeholder="materiale filtrante / saci filtranți"></image-slot>
+    </section>
+
+    <!-- CTA -->
+    <section style="max-width:1240px;margin:0 auto;padding:0 32px clamp(56px,7vw,96px);">
+      <div style="background:linear-gradient(120deg,#0d2752 0%,#143a73 100%);border-radius:20px;padding:clamp(32px,4vw,48px) clamp(28px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;box-shadow:0 20px 50px rgba(13,39,82,0.3);">
+        <div style="display:flex;align-items:center;gap:24px;flex:1;min-width:260px;">
+          <div style="width:74px;height:74px;border-radius:50%;border:2px solid rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px;flex-shrink:0;"><i class="fa-solid fa-phone-volume"></i></div>
+          <div>
+            <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:clamp(22px,2.4vw,28px);color:#fff;margin:0 0 6px;">Ai nevoie de o ofertă personalizată?</h3>
+            <p style="font-size:15px;color:#aebfd9;margin:0;">Contactează echipa noastră pentru soluții rapide și eficiente.</p>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:28px;flex-wrap:wrap;">
+          <a href="tel:+40733982111" style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(26px,3vw,34px);color:#fff;text-decoration:none;white-space:nowrap;">+40 733 982 111</a>
+          <a onClick="{{ goContact }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:10px;background:#1f6fe5;color:#fff;padding:15px 28px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;transition:.2s;white-space:nowrap;" style-hover="background:#3a82f0;"><i class="fa-solid fa-paper-plane"></i>Solicită ofertă</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <!-- ===================== PAGINA SACI FILTRANȚI ===================== -->
+  <sc-if value="{{ isSaci }}">
+  <main>
+    <!-- HERO -->
+    <section style="background:linear-gradient(120deg,#f4f8fd 0%,#e9f1fb 100%);overflow:hidden;">
+      <div style="max-width:1240px;margin:0 auto;padding:clamp(40px,5vw,72px) 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:40px;align-items:center;">
+        <div>
+          <div style="font-size:13px;color:#8696b0;font-weight:600;margin-bottom:16px;"><span onClick="{{ goAcasa }}" style="cursor:pointer;color:#1f6fe5;">Acasă</span><span style="margin:0 8px;color:#b9c4d6;">›</span>Saci filtranți</div>
+          <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(38px,5vw,60px);line-height:1.05;color:#11315f;margin:0 0 22px;letter-spacing:-1px;">Saci filtranți</h1>
+          <p style="font-size:clamp(16px,1.4vw,19px);line-height:1.65;color:#5d6b82;margin:0 0 32px;max-width:480px;">Sacii filtranți sunt elemente filtrante textile de diferite forme, mărimi și sisteme de fixare în filtre.</p>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;">
+            <a onClick="{{ goContact }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:10px;background:#11315f;color:#fff;padding:15px 28px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;transition:.2s;" style-hover="background:#0b2245;"><i class="fa-solid fa-paper-plane"></i>Solicită ofertă</a>
+            <a onClick="{{ goContact }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:10px;background:#fff;color:#11315f;padding:15px 28px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid #d7e0ee;transition:.2s;" style-hover="border-color:#1f6fe5;color:#1f6fe5;"><i class="fa-solid fa-phone" style="color:#1f6fe5;"></i>Contactează-ne</a>
+          </div>
+        </div>
+        <image-slot id="saci-hero" src="assets/saci-grup.png" style="width:100%;height:clamp(300px,32vw,420px);" shape="rounded" radius="18" placeholder="saci filtranți textili — fundal industrial"></image-slot>
+      </div>
+    </section>
+
+    <!-- DESCRIERE -->
+    <section style="background:#f8fbff;border-top:1px solid #e8edf5;border-bottom:1px solid #e8edf5;">
+      <div style="max-width:1240px;margin:0 auto;padding:clamp(36px,4vw,56px) 32px;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;color:#1f6fe5;font-weight:700;font-size:13px;letter-spacing:1.5px;">DESPRE PRODUS <span style="width:30px;height:2px;background:#1f6fe5;"></span></div>
+        <p style="font-size:clamp(15px,1.3vw,17px);line-height:1.75;color:#5d6b82;margin:0;max-width:980px;">Materialele filtrante utilizate sunt din diverse materiale: polipropilenă, poliacril, poliester, aramid, fibră de sticlă, poliimid, politetrafluoretilenă (PTFE) etc. și pot fi prevăzute cu diverse tratamente termice, chimice și mecanice, precum termofixare, flambare, hidro și oleo-fobizare, impregnare etc.</p>
+      </div>
+    </section>
+
+    <!-- FORME & UTILIZARE -->
+    <section style="max-width:1240px;margin:0 auto;padding:clamp(48px,6vw,84px) 32px;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px;margin-bottom:56px;">
+        <div style="background:#fff;border:1px solid #e8edf5;border-radius:16px;padding:34px 30px;box-shadow:0 8px 28px rgba(15,40,90,0.05);">
+          <div style="width:56px;height:56px;border-radius:14px;background:#e9f1fd;display:flex;align-items:center;justify-content:center;color:#1f6fe5;font-size:23px;margin-bottom:18px;"><i class="fa-solid fa-shapes"></i></div>
+          <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:20px;color:#11315f;margin:0 0 12px;">Forme</h3>
+          <p style="font-size:15px;line-height:1.65;color:#5d6b82;margin:0;">Cilindrici, plați sau construcții speciale, adaptate tipului de filtru și aplicației industriale.</p>
+        </div>
+        <div style="background:#fff;border:1px solid #e8edf5;border-radius:16px;padding:34px 30px;box-shadow:0 8px 28px rgba(15,40,90,0.05);">
+          <div style="width:56px;height:56px;border-radius:14px;background:#e9f1fd;display:flex;align-items:center;justify-content:center;color:#1f6fe5;font-size:23px;margin-bottom:18px;"><i class="fa-solid fa-temperature-half"></i></div>
+          <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:20px;color:#11315f;margin:0 0 12px;">Utilizare</h3>
+          <p style="font-size:15px;line-height:1.65;color:#5d6b82;margin:0;">Alegerea materialului se face în funcție de temperatură, mediul de utilizare și tipul materialului poluant.</p>
+        </div>
+      </div>
+
+      <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(24px,2.8vw,32px);color:#11315f;margin:0 0 26px;display:flex;align-items:center;gap:12px;"><span style="width:6px;height:30px;background:#1f6fe5;border-radius:3px;"></span>Componente de prindere</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;">
+        <div style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #e8edf5;border-radius:12px;padding:18px 20px;"><span style="color:#1f6fe5;font-size:18px;"><i class="fa-solid fa-circle-check"></i></span><span style="font-size:15px;color:#34425e;font-weight:600;">Snap ring / bandă de oțel inox</span></div>
+        <div style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #e8edf5;border-radius:12px;padding:18px 20px;"><span style="color:#1f6fe5;font-size:18px;"><i class="fa-solid fa-circle-check"></i></span><span style="font-size:15px;color:#34425e;font-weight:600;">Inel rigid</span></div>
+        <div style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #e8edf5;border-radius:12px;padding:18px 20px;"><span style="color:#1f6fe5;font-size:18px;"><i class="fa-solid fa-circle-check"></i></span><span style="font-size:15px;color:#34425e;font-weight:600;">Inel din cauciuc buretos sau silicon</span></div>
+        <div style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #e8edf5;border-radius:12px;padding:18px 20px;"><span style="color:#1f6fe5;font-size:18px;"><i class="fa-solid fa-circle-check"></i></span><span style="font-size:15px;color:#34425e;font-weight:600;">Pâslă de diverse grosimi</span></div>
+        <div style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #e8edf5;border-radius:12px;padding:18px 20px;"><span style="color:#1f6fe5;font-size:18px;"><i class="fa-solid fa-circle-check"></i></span><span style="font-size:15px;color:#34425e;font-weight:600;">Tiv</span></div>
+        <div style="display:flex;align-items:center;gap:14px;background:#fff;border:1px solid #e8edf5;border-radius:12px;padding:18px 20px;"><span style="color:#1f6fe5;font-size:18px;"><i class="fa-solid fa-circle-check"></i></span><span style="font-size:15px;color:#34425e;font-weight:600;">Șnur textil</span></div>
+      </div>
+    </section>
+
+    <!-- TABEL -->
+    <section style="background:#f4f8fd;">
+      <div style="max-width:1240px;margin:0 auto;padding:clamp(48px,6vw,84px) 32px;">
+        <div style="text-align:center;margin-bottom:40px;">
+          <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px;"><span style="width:26px;height:2px;background:#1f6fe5;"></span><span style="color:#1f6fe5;font-weight:700;font-size:13px;letter-spacing:2px;">PARAMETRI TEHNICI</span><span style="width:26px;height:2px;background:#1f6fe5;"></span></div>
+          <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(26px,3vw,36px);color:#11315f;margin:0;">Alegerea procedeului de curățire a sacilor</h2>
+        </div>
+        <div style="background:#fff;border:1px solid #e8edf5;border-radius:16px;overflow:hidden;box-shadow:0 10px 34px rgba(15,40,90,0.07);overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;min-width:680px;font-size:14.5px;">
+            <thead>
+              <tr style="background:#0d2752;color:#fff;text-align:left;">
+                <th style="padding:18px 22px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;">Principiul de curățire</th>
+                <th style="padding:18px 22px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;">Greutatea (g/m²)</th>
+                <th style="padding:18px 22px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;">Permeabilitatea la aer mm/s @ 200 Pa</th>
+                <th style="padding:18px 22px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;">l/(dm²×min) @ 200 Pa</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom:1px solid #eef2f8;">
+                <td style="padding:16px 22px;color:#34425e;font-weight:600;">Scuturare periodică prin vibrare/batere</td>
+                <td style="padding:16px 22px;color:#5d6b82;">300–350</td>
+                <td style="padding:16px 22px;color:#5d6b82;">667–1000</td>
+                <td style="padding:16px 22px;color:#5d6b82;">400–600</td>
+              </tr>
+              <tr style="border-bottom:1px solid #eef2f8;background:#f8fbff;">
+                <td style="padding:16px 22px;color:#34425e;font-weight:600;">Vibrare și suflare cu aer de joasă presiune</td>
+                <td style="padding:16px 22px;color:#5d6b82;">350–450</td>
+                <td style="padding:16px 22px;color:#5d6b82;">417–667</td>
+                <td style="padding:16px 22px;color:#5d6b82;">250–400</td>
+              </tr>
+              <tr style="border-bottom:1px solid #eef2f8;">
+                <td style="padding:16px 22px;color:#34425e;font-weight:600;">Suflare cu aer de joasă presiune</td>
+                <td style="padding:16px 22px;color:#5d6b82;">400–500</td>
+                <td style="padding:16px 22px;color:#5d6b82;">250–583</td>
+                <td style="padding:16px 22px;color:#5d6b82;">150–350</td>
+              </tr>
+              <tr style="background:#f8fbff;">
+                <td style="padding:16px 22px;color:#34425e;font-weight:700;">Jet-Puls</td>
+                <td style="padding:16px 22px;color:#5d6b82;">500–650</td>
+                <td style="padding:16px 22px;color:#5d6b82;">83–250</td>
+                <td style="padding:16px 22px;color:#5d6b82;">50–150</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA simplu -->
+    <section style="max-width:1240px;margin:0 auto;padding:clamp(48px,6vw,84px) 32px;">
+      <div style="background:linear-gradient(120deg,#0d2752 0%,#143a73 100%);border-radius:20px;padding:clamp(30px,4vw,44px) clamp(28px,4vw,52px);display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;box-shadow:0 20px 50px rgba(13,39,82,0.3);">
+        <div style="display:flex;align-items:center;gap:22px;flex:1;min-width:260px;">
+          <div style="width:66px;height:66px;border-radius:50%;border:2px solid rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;flex-shrink:0;"><i class="fa-solid fa-phone"></i></div>
+          <div>
+            <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:clamp(20px,2.2vw,26px);color:#fff;margin:0 0 6px;">Pentru mai multe informații vă rugăm să ne contactați.</h3>
+            <p style="font-size:15px;color:#aebfd9;margin:0;">Echipa noastră vă stă la dispoziție pentru consultanță și oferte personalizate.</p>
+          </div>
+        </div>
+        <a onClick="{{ goContact }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:10px;background:#fff;color:#11315f;padding:15px 30px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;transition:.2s;white-space:nowrap;" style-hover="background:#e9f1fd;"><i class="fa-solid fa-phone" style="color:#1f6fe5;"></i>Contact</a>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <!-- ===================== PAGINA COȘURI FILTRANTE ===================== -->
+  <sc-if value="{{ isCosuri }}">
+  <main>
+    <!-- HERO -->
+    <section style="background:linear-gradient(120deg,#f4f8fd 0%,#e9f1fb 100%);overflow:hidden;">
+      <div style="max-width:1240px;margin:0 auto;padding:clamp(40px,5vw,72px) 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:40px;align-items:center;">
+        <div>
+          <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(38px,5vw,60px);line-height:1.05;color:#11315f;margin:0 0 22px;letter-spacing:-1px;">Coșuri pentru saci filtranți</h1>
+          <p style="font-size:clamp(16px,1.4vw,19px);line-height:1.65;color:#5d6b82;margin:0 0 32px;max-width:500px;">Elemente de susținere (schelete metalice) pentru sacii filtranți, realizate în diverse forme constructive pentru o filtrare eficientă și durabilă în aplicații industriale.</p>
+          <a onClick="{{ goContact }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:10px;background:#11315f;color:#fff;padding:15px 28px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;transition:.2s;" style-hover="background:#0b2245;"><i class="fa-solid fa-paper-plane"></i>Solicită ofertă <i class="fa-solid fa-chevron-right" style="font-size:11px;"></i></a>
+        </div>
+        <image-slot id="cosuri-hero" src="assets/cosuri-hala.png" style="width:100%;height:clamp(300px,32vw,420px);" shape="rounded" radius="18" placeholder="coșuri / schelete metalice — fundal industrial"></image-slot>
+      </div>
+    </section>
+
+    <!-- DESCRIERE -->
+    <section style="background:#f8fbff;border-top:1px solid #e8edf5;border-bottom:1px solid #e8edf5;">
+      <div style="max-width:1240px;margin:0 auto;padding:clamp(36px,4vw,56px) 32px;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;color:#1f6fe5;font-weight:700;font-size:13px;letter-spacing:1.5px;">DESPRE PRODUS <span style="width:30px;height:2px;background:#1f6fe5;"></span></div>
+        <p style="font-size:clamp(15px,1.3vw,17px);line-height:1.75;color:#5d6b82;margin:0;max-width:980px;">Coșurile pentru saci filtranți sunt elemente suport pentru sacii filtranți, realizate în diverse forme constructive: cilindrice, ovale etc. și pot fi prevăzute cu tuburi Venturi.</p>
+      </div>
+    </section>
+
+    <!-- MATERIALE & FINISAJE -->
+    <section style="max-width:1240px;margin:0 auto;padding:clamp(48px,6vw,84px) 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:48px;align-items:center;">
+      <image-slot id="cosuri-detaliu" src="assets/cosuri-detaliu.png" style="width:100%;height:clamp(280px,28vw,380px);" shape="rounded" radius="18" placeholder="detaliu coș metalic cu inel"></image-slot>
+      <div>
+        <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(24px,2.8vw,32px);color:#11315f;margin:0 0 20px;display:flex;align-items:center;gap:12px;"><span style="width:30px;height:3px;background:#1f6fe5;border-radius:2px;"></span>Materiale și finisaje</h2>
+        <p style="font-size:16px;line-height:1.7;color:#5d6b82;margin:0 0 18px;">Materialul utilizat poate fi oțel carbon, cu diverse tratamente de suprafață:</p>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:20px;">
+          <div style="display:flex;align-items:center;gap:12px;font-size:15px;color:#34425e;"><span style="color:#1f6fe5;font-size:18px;"><i class="fa-solid fa-circle-check"></i></span>natur (neacoperit)</div>
+          <div style="display:flex;align-items:center;gap:12px;font-size:15px;color:#34425e;"><span style="color:#1f6fe5;font-size:18px;"><i class="fa-solid fa-circle-check"></i></span>decapat și pasivizat</div>
+          <div style="display:flex;align-items:center;gap:12px;font-size:15px;color:#34425e;"><span style="color:#1f6fe5;font-size:18px;"><i class="fa-solid fa-circle-check"></i></span>vopsire în câmp electrostatic</div>
+          <div style="display:flex;align-items:center;gap:12px;font-size:15px;color:#34425e;"><span style="color:#1f6fe5;font-size:18px;"><i class="fa-solid fa-circle-check"></i></span>pre-galvanizare etc.</div>
+        </div>
+        <p style="font-size:16px;line-height:1.7;color:#5d6b82;margin:0;">La cerere, coșurile pot fi executate și din oțel inoxidabil (inox) pentru aplicații speciale sau medii agresive.</p>
+      </div>
+    </section>
+
+    <!-- CARACTERISTICI -->
+    <section style="max-width:1240px;margin:0 auto;padding:0 32px clamp(48px,6vw,70px);">
+      <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(24px,2.8vw,32px);color:#11315f;margin:0 0 30px;display:flex;align-items:center;gap:12px;"><span style="width:30px;height:3px;background:#1f6fe5;border-radius:2px;"></span>Caracteristici principale</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;">
+        <div style="background:#fff;border:1px solid #e8edf5;border-radius:16px;padding:30px 26px;text-align:center;box-shadow:0 8px 26px rgba(15,40,90,0.05);transition:.25s;" style-hover="transform:translateY(-6px);box-shadow:0 16px 38px rgba(15,40,90,0.1);">
+          <div style="width:60px;height:60px;border-radius:50%;background:#e9f1fd;display:flex;align-items:center;justify-content:center;color:#1f6fe5;font-size:24px;margin:0 auto 18px;"><i class="fa-solid fa-layer-group"></i></div>
+          <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:18px;color:#11315f;margin:0 0 10px;">Construcții diverse</h3>
+          <p style="font-size:14px;line-height:1.6;color:#5d6b82;margin:0;">Disponibile în variante cilindrice, ovale sau alte forme speciale, adaptate tipului de sac filtrant și instalației.</p>
+        </div>
+        <div style="background:#fff;border:1px solid #e8edf5;border-radius:16px;padding:30px 26px;text-align:center;box-shadow:0 8px 26px rgba(15,40,90,0.05);transition:.25s;" style-hover="transform:translateY(-6px);box-shadow:0 16px 38px rgba(15,40,90,0.1);">
+          <div style="width:60px;height:60px;border-radius:50%;background:#e9f1fd;display:flex;align-items:center;justify-content:center;color:#1f6fe5;font-size:24px;margin:0 auto 18px;"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:18px;color:#11315f;margin:0 0 10px;">Fixare sigură</h3>
+          <p style="font-size:14px;line-height:1.6;color:#5d6b82;margin:0;">Asigură susținerea corectă a sacului în timpul funcționării, menținând stabilitatea și forma acestuia.</p>
+        </div>
+        <div style="background:#fff;border:1px solid #e8edf5;border-radius:16px;padding:30px 26px;text-align:center;box-shadow:0 8px 26px rgba(15,40,90,0.05);transition:.25s;" style-hover="transform:translateY(-6px);box-shadow:0 16px 38px rgba(15,40,90,0.1);">
+          <div style="width:60px;height:60px;border-radius:50%;background:#e9f1fd;display:flex;align-items:center;justify-content:center;color:#1f6fe5;font-size:24px;margin:0 auto 18px;"><i class="fa-solid fa-chart-line"></i></div>
+          <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:18px;color:#11315f;margin:0 0 10px;">Durabilitate ridicată</h3>
+          <p style="font-size:14px;line-height:1.6;color:#5d6b82;margin:0;">Materiale de calitate și tratamente de suprafață rezistente pentru o durată lungă de viață.</p>
+        </div>
+        <div style="background:#fff;border:1px solid #e8edf5;border-radius:16px;padding:30px 26px;text-align:center;box-shadow:0 8px 26px rgba(15,40,90,0.05);transition:.25s;" style-hover="transform:translateY(-6px);box-shadow:0 16px 38px rgba(15,40,90,0.1);">
+          <div style="width:60px;height:60px;border-radius:50%;background:#e9f1fd;display:flex;align-items:center;justify-content:center;color:#1f6fe5;font-size:24px;margin:0 auto 18px;"><i class="fa-solid fa-gear"></i></div>
+          <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:18px;color:#11315f;margin:0 0 10px;">Compatibilitate industrială</h3>
+          <p style="font-size:14px;line-height:1.6;color:#5d6b82;margin:0;">Compatibile cu majoritatea sistemelor de filtrare cu saci și adaptabile cerințelor tehnice ale clienților.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOMENII DE UTILIZARE -->
+    <section style="max-width:1240px;margin:0 auto;padding:0 32px clamp(48px,6vw,70px);display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:48px;align-items:center;">
+      <div>
+        <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(24px,2.8vw,32px);color:#11315f;margin:0 0 26px;display:flex;align-items:center;gap:12px;"><span style="width:30px;height:3px;background:#1f6fe5;border-radius:2px;"></span>Domenii de utilizare</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;">
+          <div style="display:flex;align-items:center;gap:11px;font-size:15px;color:#34425e;"><span style="color:#1f6fe5;font-size:16px;"><i class="fa-solid fa-circle-check"></i></span>Cariere de extracție</div>
+          <div style="display:flex;align-items:center;gap:11px;font-size:15px;color:#34425e;"><span style="color:#1f6fe5;font-size:16px;"><i class="fa-solid fa-circle-check"></i></span>Instalații de incinerare deșeuri</div>
+          <div style="display:flex;align-items:center;gap:11px;font-size:15px;color:#34425e;"><span style="color:#1f6fe5;font-size:16px;"><i class="fa-solid fa-circle-check"></i></span>Industria cimentului</div>
+          <div style="display:flex;align-items:center;gap:11px;font-size:15px;color:#34425e;"><span style="color:#1f6fe5;font-size:16px;"><i class="fa-solid fa-circle-check"></i></span>Termocentrale</div>
+          <div style="display:flex;align-items:center;gap:11px;font-size:15px;color:#34425e;"><span style="color:#1f6fe5;font-size:16px;"><i class="fa-solid fa-circle-check"></i></span>Industria lemnului</div>
+          <div style="display:flex;align-items:center;gap:11px;font-size:15px;color:#34425e;"><span style="color:#1f6fe5;font-size:16px;"><i class="fa-solid fa-circle-check"></i></span>Furnale</div>
+          <div style="display:flex;align-items:center;gap:11px;font-size:15px;color:#34425e;"><span style="color:#1f6fe5;font-size:16px;"><i class="fa-solid fa-circle-check"></i></span>Materiale plastice</div>
+          <div style="display:flex;align-items:center;gap:11px;font-size:15px;color:#34425e;"><span style="color:#1f6fe5;font-size:16px;"><i class="fa-solid fa-circle-check"></i></span>Farmaceutică</div>
+          <div style="display:flex;align-items:center;gap:11px;font-size:15px;color:#34425e;"><span style="color:#1f6fe5;font-size:16px;"><i class="fa-solid fa-circle-check"></i></span>Metalurgie</div>
+          <div style="display:flex;align-items:center;gap:11px;font-size:15px;color:#34425e;"><span style="color:#1f6fe5;font-size:16px;"><i class="fa-solid fa-circle-check"></i></span>Chimie</div>
+          <div style="display:flex;align-items:center;gap:11px;font-size:15px;color:#34425e;"><span style="color:#1f6fe5;font-size:16px;"><i class="fa-solid fa-circle-check"></i></span>Energie</div>
+          <div style="display:flex;align-items:center;gap:11px;font-size:15px;color:#34425e;"><span style="color:#1f6fe5;font-size:16px;"><i class="fa-solid fa-circle-check"></i></span>Industria alimentară etc.</div>
+        </div>
+      </div>
+      <image-slot id="cosuri-galerie" src="assets/cosuri-productie.png" style="width:100%;height:clamp(260px,26vw,340px);" shape="rounded" radius="18" placeholder="grup de coșuri metalice"></image-slot>
+    </section>
+
+    <!-- CALITATE -->
+    <section style="max-width:1240px;margin:0 auto;padding:0 32px clamp(48px,6vw,70px);">
+      <div style="background:#eef4fc;border-radius:16px;padding:34px 36px;display:flex;align-items:flex-start;gap:24px;flex-wrap:wrap;">
+        <div style="width:60px;height:60px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;color:#1f6fe5;font-size:24px;flex-shrink:0;box-shadow:0 4px 14px rgba(31,111,229,0.15);"><i class="fa-solid fa-award"></i></div>
+        <div style="flex:1;min-width:260px;">
+          <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:20px;color:#11315f;margin:0 0 10px;">Calitate și compatibilitate garantate</h3>
+          <p style="font-size:15px;line-height:1.7;color:#5d6b82;margin:0;">Coșurile pentru saci filtranți ADMIRA sunt fabricate cu atenție la detalii și riguros control al calității, pentru a asigura performanțe constante în cele mai exigente aplicații industriale.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section style="max-width:1240px;margin:0 auto;padding:0 32px clamp(56px,7vw,96px);">
+      <div style="background:linear-gradient(120deg,#0d2752 0%,#143a73 100%);border-radius:20px;padding:clamp(30px,4vw,44px) clamp(28px,4vw,52px);display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;box-shadow:0 20px 50px rgba(13,39,82,0.3);">
+        <div style="display:flex;align-items:center;gap:22px;flex:1;min-width:260px;">
+          <div style="width:66px;height:66px;border-radius:50%;border:2px solid rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;flex-shrink:0;"><i class="fa-solid fa-phone"></i></div>
+          <div>
+            <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:clamp(20px,2.2vw,26px);color:#fff;margin:0 0 6px;">Pentru mai multe informații vă rugăm să ne contactați.</h3>
+            <p style="font-size:15px;color:#aebfd9;margin:0;">Echipa noastră vă stă la dispoziție pentru consultanță și oferte personalizate.</p>
+          </div>
+        </div>
+        <a onClick="{{ goContact }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:10px;background:#fff;color:#11315f;padding:15px 30px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;transition:.2s;white-space:nowrap;" style-hover="background:#e9f1fd;"><i class="fa-solid fa-phone" style="color:#1f6fe5;"></i>Contact <i class="fa-solid fa-chevron-right" style="font-size:11px;"></i></a>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <!-- ===================== PAGINA CARTUȘE FILTRANTE ===================== -->
+  <sc-if value="{{ isCartuse }}">
+  <main>
+    <!-- HERO -->
+    <section style="background:linear-gradient(120deg,#f4f8fd 0%,#e9f1fb 100%);overflow:hidden;">
+      <div style="max-width:1240px;margin:0 auto;padding:clamp(40px,5vw,72px) 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:40px;align-items:center;">
+        <div>
+          <div style="font-size:13px;color:#8696b0;font-weight:600;margin-bottom:16px;"><span onClick="{{ goAcasa }}" style="cursor:pointer;color:#1f6fe5;">Acasă</span><span style="margin:0 8px;color:#b9c4d6;">›</span>Cartușe filtrante</div>
+          <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(38px,5vw,60px);line-height:1.05;color:#11315f;margin:0 0 22px;letter-spacing:-1px;">Cartușe filtrante</h1>
+          <p style="font-size:clamp(16px,1.4vw,19px);line-height:1.65;color:#5d6b82;margin:0 0 32px;max-width:500px;">Cartușele filtrante sunt elemente de filtrare rigide, echivalente sacilor filtranți, cu avantajul că ocupă mult mai puțin spațiu în filtru, disponibile în diferite forme de construcție și echipate opțional cu tuburi Venturi.</p>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;">
+            <a onClick="{{ goContact }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:10px;background:#11315f;color:#fff;padding:15px 28px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;transition:.2s;" style-hover="background:#0b2245;">Vezi produse <i class="fa-solid fa-chevron-right" style="font-size:11px;"></i></a>
+            <a onClick="{{ goContact }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:10px;background:#fff;color:#11315f;padding:15px 28px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid #d7e0ee;transition:.2s;" style-hover="border-color:#1f6fe5;color:#1f6fe5;"><i class="fa-solid fa-phone" style="color:#1f6fe5;"></i>Contactează-ne</a>
+          </div>
+        </div>
+        <image-slot id="cartuse-hero" src="assets/cartuse-grup-industrial.png" style="width:100%;height:clamp(300px,32vw,420px);" shape="rounded" radius="18" placeholder="cartușe filtrante — fundal industrial"></image-slot>
+      </div>
+    </section>
+
+    <!-- BENEFICII -->
+    <section style="max-width:1240px;margin:0 auto;padding:clamp(48px,6vw,84px) 32px;">
+      <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(26px,3vw,38px);color:#11315f;margin:0 0 38px;text-align:center;">Beneficiile cartușelor filtrante</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;">
+        <div style="background:#fff;border:1px solid #e8edf5;border-radius:16px;padding:28px 22px;box-shadow:0 8px 26px rgba(15,40,90,0.05);transition:.25s;" style-hover="transform:translateY(-6px);box-shadow:0 16px 38px rgba(15,40,90,0.1);">
+          <div style="width:56px;height:56px;border-radius:14px;background:#e9f1fd;display:flex;align-items:center;justify-content:center;color:#1f6fe5;font-size:22px;margin-bottom:16px;"><i class="fa-solid fa-compress"></i></div>
+          <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:17px;color:#1f6fe5;margin:0 0 9px;">Spațiu optimizat</h3>
+          <p style="font-size:14px;line-height:1.6;color:#5d6b82;margin:0;">Necesită mult mai puțin spațiu în filtru comparativ cu sacii filtranți.</p>
+        </div>
+        <div style="background:#fff;border:1px solid #e8edf5;border-radius:16px;padding:28px 22px;box-shadow:0 8px 26px rgba(15,40,90,0.05);transition:.25s;" style-hover="transform:translateY(-6px);box-shadow:0 16px 38px rgba(15,40,90,0.1);">
+          <div style="width:56px;height:56px;border-radius:14px;background:#e9f1fd;display:flex;align-items:center;justify-content:center;color:#1f6fe5;font-size:22px;margin-bottom:16px;"><i class="fa-solid fa-gauge-high"></i></div>
+          <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:17px;color:#1f6fe5;margin:0 0 9px;">Performanță ridicată</h3>
+          <p style="font-size:14px;line-height:1.6;color:#5d6b82;margin:0;">Eficiență excelentă de filtrare și flux de aer constant.</p>
+        </div>
+        <div style="background:#fff;border:1px solid #e8edf5;border-radius:16px;padding:28px 22px;box-shadow:0 8px 26px rgba(15,40,90,0.05);transition:.25s;" style-hover="transform:translateY(-6px);box-shadow:0 16px 38px rgba(15,40,90,0.1);">
+          <div style="width:56px;height:56px;border-radius:14px;background:#e9f1fd;display:flex;align-items:center;justify-content:center;color:#1f6fe5;font-size:22px;margin-bottom:16px;"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:17px;color:#1f6fe5;margin:0 0 9px;">Durabilitate</h3>
+          <p style="font-size:14px;line-height:1.6;color:#5d6b82;margin:0;">Construcție robustă pentru o durată lungă de viață în condiții exigente.</p>
+        </div>
+        <div style="background:#fff;border:1px solid #e8edf5;border-radius:16px;padding:28px 22px;box-shadow:0 8px 26px rgba(15,40,90,0.05);transition:.25s;" style-hover="transform:translateY(-6px);box-shadow:0 16px 38px rgba(15,40,90,0.1);">
+          <div style="width:56px;height:56px;border-radius:14px;background:#e9f1fd;display:flex;align-items:center;justify-content:center;color:#1f6fe5;font-size:22px;margin-bottom:16px;"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+          <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:17px;color:#1f6fe5;margin:0 0 9px;">Întreținere facilă</h3>
+          <p style="font-size:14px;line-height:1.6;color:#5d6b82;margin:0;">Montaj și înlocuire rapide, costuri reduse de operare.</p>
+        </div>
+        <div style="background:#fff;border:1px solid #e8edf5;border-radius:16px;padding:28px 22px;box-shadow:0 8px 26px rgba(15,40,90,0.05);transition:.25s;" style-hover="transform:translateY(-6px);box-shadow:0 16px 38px rgba(15,40,90,0.1);">
+          <div style="width:56px;height:56px;border-radius:14px;background:#e9f1fd;display:flex;align-items:center;justify-content:center;color:#1f6fe5;font-size:22px;margin-bottom:16px;"><i class="fa-solid fa-leaf"></i></div>
+          <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:17px;color:#1f6fe5;margin:0 0 9px;">Versatilitate</h3>
+          <p style="font-size:14px;line-height:1.6;color:#5d6b82;margin:0;">Disponibile într-o gamă variată de forme, materiale și tratamente.</p>
+        </div>
+        <div style="background:#fff;border:1px solid #e8edf5;border-radius:16px;padding:28px 22px;box-shadow:0 8px 26px rgba(15,40,90,0.05);transition:.25s;" style-hover="transform:translateY(-6px);box-shadow:0 16px 38px rgba(15,40,90,0.1);">
+          <div style="width:56px;height:56px;border-radius:14px;background:#e9f1fd;display:flex;align-items:center;justify-content:center;color:#1f6fe5;font-size:22px;margin-bottom:16px;"><i class="fa-solid fa-wind"></i></div>
+          <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:17px;color:#1f6fe5;margin:0 0 9px;">Venturi (opțional)</h3>
+          <p style="font-size:14px;line-height:1.6;color:#5d6b82;margin:0;">Echipate opțional cu tuburi Venturi pentru performanțe îmbunătățite la curățare.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOMENII DE APLICABILITATE -->
+    <section style="max-width:1240px;margin:0 auto;padding:0 32px clamp(40px,5vw,60px);">
+      <div style="background:#f4f8fd;border:1px solid #e8edf5;border-radius:20px;padding:clamp(36px,4vw,52px) clamp(28px,4vw,44px);">
+        <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(24px,2.8vw,34px);color:#11315f;margin:0 0 34px;text-align:center;">Domenii de aplicabilitate ale cartușelor filtrante</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:28px 20px;">
+          <div style="display:flex;align-items:center;gap:14px;"><span style="color:#1f6fe5;font-size:26px;width:30px;text-align:center;"><i class="fa-solid fa-spray-can-sparkles"></i></span><span style="font-size:14.5px;color:#34425e;font-weight:600;">Instalații de sablare</span></div>
+          <div style="display:flex;align-items:center;gap:14px;"><span style="color:#1f6fe5;font-size:26px;width:30px;text-align:center;"><i class="fa-solid fa-bolt"></i></span><span style="font-size:14.5px;color:#34425e;font-weight:600;">Instalații de tăiere laser și cu plasmă</span></div>
+          <div style="display:flex;align-items:center;gap:14px;"><span style="color:#1f6fe5;font-size:26px;width:30px;text-align:center;"><i class="fa-solid fa-fill-drip"></i></span><span style="font-size:14.5px;color:#34425e;font-weight:600;">Instalații de vopsire în câmp electrostatic</span></div>
+          <div style="display:flex;align-items:center;gap:14px;"><span style="color:#1f6fe5;font-size:26px;width:30px;text-align:center;"><i class="fa-solid fa-droplet"></i></span><span style="font-size:14.5px;color:#34425e;font-weight:600;">Separare ceață și vapori de ulei și emulsii</span></div>
+          <div style="display:flex;align-items:center;gap:14px;"><span style="color:#1f6fe5;font-size:26px;width:30px;text-align:center;"><i class="fa-solid fa-silo"></i></span><span style="font-size:14.5px;color:#34425e;font-weight:600;">Aerare silozuri</span></div>
+          <div style="display:flex;align-items:center;gap:14px;"><span style="color:#1f6fe5;font-size:26px;width:30px;text-align:center;"><i class="fa-solid fa-fire-flame-simple"></i></span><span style="font-size:14.5px;color:#34425e;font-weight:600;">Aspirație fum de la sudură</span></div>
+          <div style="display:flex;align-items:center;gap:14px;"><span style="color:#1f6fe5;font-size:26px;width:30px;text-align:center;"><i class="fa-solid fa-flask"></i></span><span style="font-size:14.5px;color:#34425e;font-weight:600;">Producție chimică și farmaceutică</span></div>
+          <div style="display:flex;align-items:center;gap:14px;"><span style="color:#1f6fe5;font-size:26px;width:30px;text-align:center;"><i class="fa-solid fa-temperature-arrow-up"></i></span><span style="font-size:14.5px;color:#34425e;font-weight:600;">Filtrare gaze fierbinți</span></div>
+          <div style="display:flex;align-items:center;gap:14px;"><span style="color:#1f6fe5;font-size:26px;width:30px;text-align:center;"><i class="fa-solid fa-tree"></i></span><span style="font-size:14.5px;color:#34425e;font-weight:600;">Industria lemnului</span></div>
+          <div style="display:flex;align-items:center;gap:14px;"><span style="color:#1f6fe5;font-size:26px;width:30px;text-align:center;"><i class="fa-solid fa-fan"></i></span><span style="font-size:14.5px;color:#34425e;font-weight:600;">Aspiratoare industriale</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABELE MATERIALE -->
+    <section style="max-width:1240px;margin:0 auto;padding:clamp(40px,5vw,60px) 32px;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;">
+        <div style="background:#fff;border:1px solid #e8edf5;border-radius:16px;padding:30px 28px;box-shadow:0 8px 26px rgba(15,40,90,0.05);">
+          <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:19px;color:#11315f;margin:0 0 20px;">Tipuri de materiale</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#34425e;"><span style="color:#1f6fe5;"><i class="fa-solid fa-circle-check"></i></span>Poliester</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#34425e;"><span style="color:#1f6fe5;"><i class="fa-solid fa-circle-check"></i></span>m-Aramide (Nomex®)</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#34425e;"><span style="color:#1f6fe5;"><i class="fa-solid fa-circle-check"></i></span>Polipropilenă</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#34425e;"><span style="color:#1f6fe5;"><i class="fa-solid fa-circle-check"></i></span>Poliimidă</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#34425e;"><span style="color:#1f6fe5;"><i class="fa-solid fa-circle-check"></i></span>Poliamidă</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#34425e;"><span style="color:#1f6fe5;"><i class="fa-solid fa-circle-check"></i></span>PTFE</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#34425e;"><span style="color:#1f6fe5;"><i class="fa-solid fa-circle-check"></i></span>Poliacrilnitril</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#34425e;"><span style="color:#1f6fe5;"><i class="fa-solid fa-circle-check"></i></span>fibră de sticlă</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#34425e;"><span style="color:#1f6fe5;"><i class="fa-solid fa-circle-check"></i></span>PPS (Ryton®)</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#34425e;"><span style="color:#1f6fe5;"><i class="fa-solid fa-circle-check"></i></span>materiale cu membrană de PTFE</div>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid #e8edf5;border-radius:16px;padding:30px 28px;box-shadow:0 8px 26px rgba(15,40,90,0.05);">
+          <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:19px;color:#11315f;margin:0 0 20px;">Tratamente aplicate materialelor</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#34425e;"><span style="color:#1f6fe5;"><i class="fa-solid fa-circle-check"></i></span>flambat</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#34425e;"><span style="color:#1f6fe5;"><i class="fa-solid fa-circle-check"></i></span>PTFE-coating</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#34425e;"><span style="color:#1f6fe5;"><i class="fa-solid fa-circle-check"></i></span>calandrat</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#34425e;"><span style="color:#1f6fe5;"><i class="fa-solid fa-circle-check"></i></span>antistatic</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#34425e;"><span style="color:#1f6fe5;"><i class="fa-solid fa-circle-check"></i></span>siliconizat</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#34425e;"><span style="color:#1f6fe5;"><i class="fa-solid fa-circle-check"></i></span>ignifug etc.</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#34425e;"><span style="color:#1f6fe5;"><i class="fa-solid fa-circle-check"></i></span>oleo-/hidrofobizat</div>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid #e8edf5;border-radius:16px;padding:30px 28px;box-shadow:0 8px 26px rgba(15,40,90,0.05);">
+          <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:19px;color:#11315f;margin:0 0 20px;">Domenii de utilizare</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#34425e;"><span style="color:#1f6fe5;"><i class="fa-solid fa-circle-check"></i></span>cariere de extracție</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#34425e;"><span style="color:#1f6fe5;"><i class="fa-solid fa-circle-check"></i></span>instalații de incinerare deșeuri</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#34425e;"><span style="color:#1f6fe5;"><i class="fa-solid fa-circle-check"></i></span>industria cimentului</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#34425e;"><span style="color:#1f6fe5;"><i class="fa-solid fa-circle-check"></i></span>termocentrale</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#34425e;"><span style="color:#1f6fe5;"><i class="fa-solid fa-circle-check"></i></span>industria lemnului</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#34425e;"><span style="color:#1f6fe5;"><i class="fa-solid fa-circle-check"></i></span>furnale</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#34425e;"><span style="color:#1f6fe5;"><i class="fa-solid fa-circle-check"></i></span>materiale plastice</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#34425e;"><span style="color:#1f6fe5;"><i class="fa-solid fa-circle-check"></i></span>farmaceutică</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#34425e;"><span style="color:#1f6fe5;"><i class="fa-solid fa-circle-check"></i></span>metalurgie</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#34425e;"><span style="color:#1f6fe5;"><i class="fa-solid fa-circle-check"></i></span>chimie</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#34425e;"><span style="color:#1f6fe5;"><i class="fa-solid fa-circle-check"></i></span>energie</div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:14px;color:#34425e;"><span style="color:#1f6fe5;"><i class="fa-solid fa-circle-check"></i></span>industria alimentară etc.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section style="max-width:1240px;margin:0 auto;padding:0 32px clamp(56px,7vw,96px);">
+      <div style="background:linear-gradient(120deg,#0d2752 0%,#143a73 100%);border-radius:20px;padding:clamp(30px,4vw,44px) clamp(28px,4vw,52px);display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;box-shadow:0 20px 50px rgba(13,39,82,0.3);">
+        <div style="display:flex;align-items:center;gap:22px;flex:1;min-width:260px;">
+          <image-slot id="cartuse-cta-img" src="assets/cartus-rotund.png" style="width:90px;height:90px;flex-shrink:0;" shape="circle" placeholder="cartuș"></image-slot>
+          <div>
+            <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:clamp(20px,2.2vw,26px);color:#fff;margin:0 0 6px;">Pentru mai multe informații vă rugăm să ne contactați</h3>
+            <p style="font-size:15px;color:#aebfd9;margin:0;">Echipa noastră vă stă la dispoziție pentru recomandări tehnice, oferte personalizate și suport rapid.</p>
+          </div>
+        </div>
+        <a onClick="{{ goContact }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:10px;background:#1f6fe5;color:#fff;padding:15px 30px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;transition:.2s;white-space:nowrap;" style-hover="background:#3a82f0;"><i class="fa-solid fa-phone"></i>Contact</a>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <!-- ===================== PAGINA CONTACT ===================== -->
+  <sc-if value="{{ isContact }}">
+  <main>
+    <!-- HERO -->
+    <section style="background:linear-gradient(120deg,#f4f8fd 0%,#e9f1fb 100%);overflow:hidden;">
+      <div style="max-width:1240px;margin:0 auto;padding:clamp(40px,5vw,72px) 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:40px;align-items:center;">
+        <div>
+          <h1 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(40px,5.5vw,64px);line-height:1.04;color:#11315f;margin:0 0 10px;letter-spacing:-1px;">Contact</h1>
+          <p style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:clamp(18px,1.8vw,24px);color:#1f6fe5;margin:0 0 18px;">Nu ezitați să ne contactați</p>
+          <div style="width:60px;height:3px;background:#1f6fe5;border-radius:2px;margin-bottom:22px;"></div>
+          <p style="font-size:clamp(15px,1.4vw,18px);line-height:1.65;color:#5d6b82;margin:0;max-width:460px;">Echipa ADMIRA S.R.L. este aici pentru a vă răspunde întrebărilor și pentru a vă oferi cele mai bune soluții de filtrare pentru afacerea dvs.</p>
+        </div>
+        <image-slot id="contact-hero" src="assets/composition-cartuse.png" style="width:100%;height:clamp(280px,30vw,400px);" shape="rounded" radius="18" placeholder="produse de filtrare ADMIRA"></image-slot>
+      </div>
+    </section>
+
+    <!-- FORM + INFO -->
+    <section style="max-width:1240px;margin:0 auto;padding:clamp(48px,6vw,84px) 32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:42px;align-items:start;">
+      <!-- FORMULAR -->
+      <div style="background:#fff;border:1px solid #e8edf5;border-radius:18px;padding:clamp(28px,3vw,40px);box-shadow:0 10px 34px rgba(15,40,90,0.07);">
+        <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(24px,2.6vw,30px);color:#11315f;margin:0 0 8px;">Trimite-ne un mesaj</h2>
+        <p style="font-size:15px;color:#5d6b82;margin:0 0 28px;">Completați formularul și vă vom răspunde în cel mai scurt timp.</p>
+
+        <sc-if value="{{ submitted }}">
+          <div style="background:#e7f6ee;border:1px solid #b7e3c9;border-radius:12px;padding:20px 22px;display:flex;align-items:center;gap:14px;margin-bottom:24px;">
+            <span style="color:#1d9e5e;font-size:24px;"><i class="fa-solid fa-circle-check"></i></span>
+            <div>
+              <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;color:#0f7a45;font-size:16px;">Mesajul a fost pregătit pentru trimitere.</div>
+              <div style="font-size:14px;color:#3d7a59;">Vă mulțumim! Vă vom contacta în cel mai scurt timp.</div>
+            </div>
+          </div>
+        </sc-if>
+
+        <form onSubmit="{{ submitForm }}">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px;">
+            <div>
+              <label style="display:block;font-size:14px;font-weight:700;color:#34425e;margin-bottom:8px;">Nume <span style="color:#e0556b;">*</span></label>
+              <input type="text" value="{{ fNume }}" onChange="{{ onNume }}" placeholder="Numele dvs." style="width:100%;padding:13px 15px;border:1.5px solid {{ borderNume }};border-radius:10px;font-size:15px;font-family:'Mulish',sans-serif;color:#1b2a4a;outline:none;transition:.2s;" style-focus="border-color:#1f6fe5;" />
+            </div>
+            <div>
+              <label style="display:block;font-size:14px;font-weight:700;color:#34425e;margin-bottom:8px;">Prenume <span style="color:#e0556b;">*</span></label>
+              <input type="text" value="{{ fPrenume }}" onChange="{{ onPrenume }}" placeholder="Prenumele dvs." style="width:100%;padding:13px 15px;border:1.5px solid {{ borderPrenume }};border-radius:10px;font-size:15px;font-family:'Mulish',sans-serif;color:#1b2a4a;outline:none;transition:.2s;" style-focus="border-color:#1f6fe5;" />
+            </div>
+          </div>
+          <div style="margin-bottom:20px;">
+            <label style="display:block;font-size:14px;font-weight:700;color:#34425e;margin-bottom:8px;">Email <span style="color:#e0556b;">*</span></label>
+            <input type="email" value="{{ fEmail }}" onChange="{{ onEmail }}" placeholder="exemplu@email.ro" style="width:100%;padding:13px 15px;border:1.5px solid {{ borderEmail }};border-radius:10px;font-size:15px;font-family:'Mulish',sans-serif;color:#1b2a4a;outline:none;transition:.2s;" style-focus="border-color:#1f6fe5;" />
+          </div>
+          <div style="margin-bottom:20px;">
+            <label style="display:block;font-size:14px;font-weight:700;color:#34425e;margin-bottom:8px;">Subiect <span style="color:#e0556b;">*</span></label>
+            <input type="text" value="{{ fSubiect }}" onChange="{{ onSubiect }}" placeholder="Subiectul mesajului" style="width:100%;padding:13px 15px;border:1.5px solid {{ borderSubiect }};border-radius:10px;font-size:15px;font-family:'Mulish',sans-serif;color:#1b2a4a;outline:none;transition:.2s;" style-focus="border-color:#1f6fe5;" />
+          </div>
+          <div style="margin-bottom:24px;">
+            <label style="display:block;font-size:14px;font-weight:700;color:#34425e;margin-bottom:8px;">Mesaj <span style="color:#e0556b;">*</span></label>
+            <textarea rows="5" value="{{ fMesaj }}" onChange="{{ onMesaj }}" placeholder="Scrieți mesajul dvs. aici..." style="width:100%;padding:13px 15px;border:1.5px solid {{ borderMesaj }};border-radius:10px;font-size:15px;font-family:'Mulish',sans-serif;color:#1b2a4a;outline:none;resize:vertical;transition:.2s;" style-focus="border-color:#1f6fe5;"></textarea>
+          </div>
+          <button type="submit" style="width:100%;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#1f6fe5;color:#fff;padding:16px;border:none;border-radius:10px;font-weight:700;font-size:16px;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:.2s;box-shadow:0 8px 20px rgba(31,111,229,0.28);" style-hover="background:#1857c0;"><i class="fa-solid fa-paper-plane"></i>Trimite</button>
+          <div style="display:flex;align-items:center;gap:9px;margin-top:16px;font-size:13px;color:#8696b0;"><i class="fa-solid fa-lock"></i>Datele dumneavoastră sunt în siguranță. Nu le vom partaja cu terți.</div>
+        </form>
+      </div>
+
+      <!-- INFO -->
+      <div>
+        <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(24px,2.6vw,30px);color:#11315f;margin:0 0 8px;">Informații de contact</h2>
+        <p style="font-size:15px;color:#5d6b82;margin:0 0 28px;">Mai multe modalități prin care ne puteți contacta.</p>
+        <div style="display:flex;flex-direction:column;gap:18px;">
+          <div style="background:#fff;border:1px solid #e8edf5;border-radius:16px;padding:24px 26px;display:flex;align-items:center;gap:20px;box-shadow:0 6px 22px rgba(15,40,90,0.05);">
+            <div style="width:58px;height:58px;border-radius:50%;background:#e9f1fd;display:flex;align-items:center;justify-content:center;color:#1f6fe5;font-size:22px;flex-shrink:0;"><i class="fa-solid fa-phone"></i></div>
+            <div>
+              <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:17px;color:#11315f;margin-bottom:5px;">Telefon</div>
+              <a href="tel:+40249430016" style="display:block;font-size:15px;color:#5d6b82;text-decoration:none;">+40 249 430 016</a>
+              <a href="tel:+40733982111" style="display:block;font-size:15px;color:#5d6b82;text-decoration:none;">+40 733 982 111</a>
+            </div>
+          </div>
+          <div style="background:#fff;border:1px solid #e8edf5;border-radius:16px;padding:24px 26px;display:flex;align-items:center;gap:20px;box-shadow:0 6px 22px rgba(15,40,90,0.05);">
+            <div style="width:58px;height:58px;border-radius:50%;background:#e9f1fd;display:flex;align-items:center;justify-content:center;color:#1f6fe5;font-size:22px;flex-shrink:0;"><i class="fa-regular fa-envelope"></i></div>
+            <div>
+              <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:17px;color:#11315f;margin-bottom:5px;">Email</div>
+              <a href="mailto:office@admira-romania.ro" style="font-size:15px;color:#5d6b82;text-decoration:none;">office@admira-romania.ro</a>
+            </div>
+          </div>
+          <div style="background:#fff;border:1px solid #e8edf5;border-radius:16px;padding:24px 26px;display:flex;align-items:center;gap:20px;box-shadow:0 6px 22px rgba(15,40,90,0.05);">
+            <div style="width:58px;height:58px;border-radius:50%;background:#e9f1fd;display:flex;align-items:center;justify-content:center;color:#1f6fe5;font-size:22px;flex-shrink:0;"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:17px;color:#11315f;margin-bottom:5px;">Adresă</div>
+              <p style="font-size:15px;color:#5d6b82;margin:0;line-height:1.5;">Str. Grigore Alexandrescu, nr. 1G, 230049 – Slatina, Olt, Romania</p>
+            </div>
+          </div>
+          <div style="background:#fff;border:1px solid #e8edf5;border-radius:16px;padding:24px 26px;display:flex;align-items:center;gap:20px;box-shadow:0 6px 22px rgba(15,40,90,0.05);">
+            <div style="width:58px;height:58px;border-radius:50%;background:#e9f1fd;display:flex;align-items:center;justify-content:center;color:#1f6fe5;font-size:22px;flex-shrink:0;"><i class="fa-regular fa-clock"></i></div>
+            <div>
+              <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:17px;color:#11315f;margin-bottom:5px;">Program de lucru</div>
+              <p style="font-size:15px;color:#5d6b82;margin:0;">Luni – Vineri: 8.00 – 16.00</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HARTA -->
+    <section style="max-width:1240px;margin:0 auto;padding:0 32px clamp(48px,6vw,70px);">
+      <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(22px,2.4vw,28px);color:#11315f;margin:0 0 6px;">Locația noastră</h2>
+      <p style="font-size:15px;color:#5d6b82;margin:0 0 22px;">Ne găsiți ușor la sediul nostru din Slatina.</p>
+      <div style="position:relative;height:clamp(300px,34vw,420px);border-radius:18px;overflow:hidden;border:1px solid #e8edf5;background:linear-gradient(135deg,#eef3f7 0%,#e3eaef 100%);box-shadow:0 10px 34px rgba(15,40,90,0.07);">
+        <image-slot id="contact-harta" style="position:absolute;inset:0;width:100%;height:100%;" shape="rect" placeholder="hartă Slatina — captură Google Maps"></image-slot>
+        <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;border-radius:14px;padding:18px 22px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 14px 40px rgba(15,40,90,0.18);max-width:300px;">
+          <span style="width:38px;height:38px;border-radius:50%;background:#1f6fe5;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;"><i class="fa-solid fa-location-dot"></i></span>
+          <div>
+            <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:16px;color:#11315f;margin-bottom:4px;">ADMIRA S.R.L.</div>
+            <div style="font-size:13.5px;color:#5d6b82;line-height:1.5;">Str. Grigore Alexandrescu, nr. 1G, 230049 – Slatina, Olt, Romania</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section style="max-width:1240px;margin:0 auto;padding:0 32px clamp(56px,7vw,96px);">
+      <div style="background:linear-gradient(120deg,#0d2752 0%,#143a73 100%);border-radius:20px;padding:clamp(32px,4vw,48px) clamp(28px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;box-shadow:0 20px 50px rgba(13,39,82,0.3);">
+        <div style="display:flex;align-items:center;gap:24px;flex:1;min-width:280px;">
+          <div style="width:74px;height:74px;border-radius:50%;border:2px solid rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;color:#fff;font-size:26px;flex-shrink:0;"><i class="fa-regular fa-comment-dots"></i></div>
+          <div>
+            <h3 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:clamp(20px,2.4vw,27px);color:#fff;margin:0 0 6px;line-height:1.2;">Ai nevoie de mai multe informații sau de o ofertă personalizată?</h3>
+            <p style="font-size:15px;color:#aebfd9;margin:0;">Contactează echipa noastră pentru soluții rapide și eficiente.</p>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:28px;flex-wrap:wrap;">
+          <a href="tel:+40733982111" style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(24px,3vw,32px);color:#fff;text-decoration:none;white-space:nowrap;">+40 733 982 111</a>
+          <a onClick="{{ goContact }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:10px;background:#1f6fe5;color:#fff;padding:15px 28px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;transition:.2s;white-space:nowrap;" style-hover="background:#3a82f0;"><i class="fa-solid fa-paper-plane"></i>Solicită ofertă</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer style="background:#0a1c38;color:#9fb0cc;">
+    <div style="max-width:1240px;margin:0 auto;padding:clamp(48px,6vw,72px) 32px clamp(28px,3vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px;">
+      <div>
+        <div style="display:flex;align-items:center;gap:11px;margin-bottom:20px;"><span style="font-size:28px;color:#5b9bff;"><i class="fa-solid fa-tree"></i></span><span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:24px;letter-spacing:1px;color:#fff;">ADMIRA</span></div>
+        <p style="font-size:14px;line-height:1.7;margin:0;max-width:300px;">Producem și comercializăm saci filtranți pentru instalațiile de depoluare a aerului și fluidelor în industrie, pentru orice tip de instalație.</p>
+      </div>
+      <div>
+        <h4 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:17px;color:#fff;margin:0 0 20px;">Linkuri utile</h4>
+        <div style="display:flex;flex-direction:column;gap:11px;font-size:14px;">
+          <a onClick="{{ goAcasa }}" style="cursor:pointer;color:#9fb0cc;text-decoration:none;transition:.2s;" style-hover="color:#5b9bff;">Acasă</a>
+          <a onClick="{{ goDespre }}" style="cursor:pointer;color:#9fb0cc;text-decoration:none;transition:.2s;" style-hover="color:#5b9bff;">Despre noi</a>
+          <a onClick="{{ goSaci }}" style="cursor:pointer;color:#9fb0cc;text-decoration:none;transition:.2s;" style-hover="color:#5b9bff;">Saci filtranți</a>
+          <a onClick="{{ goCosuri }}" style="cursor:pointer;color:#9fb0cc;text-decoration:none;transition:.2s;" style-hover="color:#5b9bff;">Coșuri filtrante</a>
+          <a onClick="{{ goCartuse }}" style="cursor:pointer;color:#9fb0cc;text-decoration:none;transition:.2s;" style-hover="color:#5b9bff;">Cartușe filtrante</a>
+          <a onClick="{{ goContact }}" style="cursor:pointer;color:#9fb0cc;text-decoration:none;transition:.2s;" style-hover="color:#5b9bff;">Contact</a>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:17px;color:#fff;margin:0 0 20px;">Produse</h4>
+        <div style="display:flex;flex-direction:column;gap:11px;font-size:14px;">
+          <a onClick="{{ goSaci }}" style="cursor:pointer;color:#9fb0cc;text-decoration:none;transition:.2s;" style-hover="color:#5b9bff;">Saci filtranți</a>
+          <a onClick="{{ goCosuri }}" style="cursor:pointer;color:#9fb0cc;text-decoration:none;transition:.2s;" style-hover="color:#5b9bff;">Coșuri pentru saci filtranți</a>
+          <a onClick="{{ goCartuse }}" style="cursor:pointer;color:#9fb0cc;text-decoration:none;transition:.2s;" style-hover="color:#5b9bff;">Cartușe filtrante</a>
+        </div>
+      </div>
+      <div>
+        <h4 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:17px;color:#fff;margin:0 0 20px;">Contact</h4>
+        <div style="display:flex;flex-direction:column;gap:13px;font-size:14px;">
+          <a href="mailto:office@admira-romania.ro" style="display:flex;align-items:center;gap:11px;color:#9fb0cc;text-decoration:none;"><i class="fa-regular fa-envelope" style="color:#5b9bff;width:16px;"></i>office@admira-romania.ro</a>
+          <a href="tel:+40249430016" style="display:flex;align-items:center;gap:11px;color:#9fb0cc;text-decoration:none;"><i class="fa-solid fa-phone" style="color:#5b9bff;width:16px;"></i>+40 249 430 016</a>
+          <a href="tel:+40733982111" style="display:flex;align-items:center;gap:11px;color:#9fb0cc;text-decoration:none;"><i class="fa-solid fa-mobile-screen" style="color:#5b9bff;width:16px;"></i>+40 733 982 111</a>
+          <span style="display:flex;align-items:flex-start;gap:11px;"><i class="fa-regular fa-clock" style="color:#5b9bff;width:16px;margin-top:3px;"></i>Program de lucru: L – V: 8.00 – 16.00</span>
+          <span style="display:flex;align-items:flex-start;gap:11px;"><i class="fa-solid fa-location-dot" style="color:#5b9bff;width:16px;margin-top:3px;"></i>Str. Grigore Alexandrescu, nr. 1G, 230049 – Slatina, Olt, Romania</span>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.1);">
+      <div style="max-width:1240px;margin:0 auto;padding:22px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;">
+        <span>© 2024 ADMIRA S.R.L. Toate drepturile rezervate.</span>
+        <div style="display:flex;align-items:center;gap:22px;">
+          <a style="cursor:pointer;color:#9fb0cc;text-decoration:none;" style-hover="color:#5b9bff;">Politica de confidențialitate</a>
+          <span style="color:#3a4d6e;">|</span>
+          <a style="cursor:pointer;color:#9fb0cc;text-decoration:none;" style-hover="color:#5b9bff;">Termeni și condiții</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    page: 'acasa',
+    mobileOpen: false,
+    form: { nume: '', prenume: '', email: '', subiect: '', mesaj: '' },
+    showErrors: false,
+    submitted: false,
+  };
+
+  go(page) {
+    this.setState({ page, mobileOpen: false, submitted: false, showErrors: false });
+    try { window.scrollTo({ top: 0, behavior: 'auto' }); } catch (e) {}
+  }
+
+  setField(key, val) {
+    this.setState(s => ({ form: { ...s.form, [key]: val } }));
+  }
+
+  submitForm(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    const f = this.state.form;
+    const ok = f.nume.trim() && f.prenume.trim() && f.email.trim() && f.subiect.trim() && f.mesaj.trim();
+    if (!ok) { this.setState({ showErrors: true }); return; }
+    this.setState({ submitted: true, showErrors: false });
+  }
+
+  renderVals() {
+    const p = this.state.page;
+    const c = k => (p === k ? '#1f6fe5' : '#1f2d4e');
+    const b = k => (p === k ? '#1f6fe5' : 'transparent');
+    const f = this.state.form;
+    const err = k => this.state.showErrors && !f[k].trim();
+    const fieldBorder = k => (err(k) ? '#e0556b' : '#dbe3ee');
+    return {
+      page: p,
+      isAcasa: p === 'acasa',
+      isDespre: p === 'despre',
+      isSaci: p === 'saci',
+      isCosuri: p === 'cosuri',
+      isCartuse: p === 'cartuse',
+      isContact: p === 'contact',
+      mobileOpen: this.state.mobileOpen,
+      toggleMobile: () => this.setState(s => ({ mobileOpen: !s.mobileOpen })),
+      goAcasa: () => this.go('acasa'),
+      goDespre: () => this.go('despre'),
+      goSaci: () => this.go('saci'),
+      goCosuri: () => this.go('cosuri'),
+      goCartuse: () => this.go('cartuse'),
+      goContact: () => this.go('contact'),
+      cAcasa: c('acasa'), cDespre: c('despre'), cSaci: c('saci'), cCosuri: c('cosuri'), cCartuse: c('cartuse'), cContact: c('contact'),
+      bAcasa: b('acasa'), bDespre: b('despre'), bSaci: b('saci'), bCosuri: b('cosuri'), bCartuse: b('cartuse'), bContact: b('contact'),
+      // form
+      fNume: f.nume, fPrenume: f.prenume, fEmail: f.email, fSubiect: f.subiect, fMesaj: f.mesaj,
+      onNume: e => this.setField('nume', e.target.value),
+      onPrenume: e => this.setField('prenume', e.target.value),
+      onEmail: e => this.setField('email', e.target.value),
+      onSubiect: e => this.setField('subiect', e.target.value),
+      onMesaj: e => this.setField('mesaj', e.target.value),
+      submitForm: e => this.submitForm(e),
+      submitted: this.state.submitted,
+      borderNume: fieldBorder('nume'), borderPrenume: fieldBorder('prenume'), borderEmail: fieldBorder('email'), borderSubiect: fieldBorder('subiect'), borderMesaj: fieldBorder('mesaj'),
+    };
+  }
+}
+</script>
+</body>
+</html>
